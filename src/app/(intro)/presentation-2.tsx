@@ -1,20 +1,15 @@
 import { View, Text, Button } from 'react-native';
 import { useRouter } from 'expo-router';
 
-export default function Profile2() {
+/** Prezentacja 2 — drugi slajd wprowadzenia przed quizem. */
+export default function Presentation2() {
   const router = useRouter();
-  
-  const finishProfile = () => {
-    if (router.canDismiss()) router.dismissAll();
-    router.replace('/pres1');
-  };
-
   return (
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 20 }}>
-      <Text>Uzupełnianie profilu 2</Text>
+      <Text style={{ fontSize: 22, fontWeight: 'bold' }}>Prezentacja 2</Text>
       <View style={{ flexDirection: 'row', gap: 20 }}>
         <Button title="Wstecz" onPress={() => router.back()} />
-        <Button title="Dalej" onPress={finishProfile} />
+        <Button title="Dalej" onPress={() => router.push('/presentation-3')} />
       </View>
     </View>
   );

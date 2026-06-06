@@ -1,10 +1,55 @@
-import "@/global.css";
+import '@/global.css';
+import { useEffect } from 'react';
+import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { useInitializeAuth } from '../hooks/useInitializeAuth';
+import { useAuthGuard } from '../hooks/useAuthGuard';
+import { useAuthStore } from '../store/authStore';
+
+// Natywny splash screen — na web jest no-op, ale overlay poniżej go zastępuje.
+SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  useInitializeAuth();
+  useAuthGuard();
+
+  const isInitialized = useAuthStore((s) => s.isInitialized);
+  const isLoading = useAuthStore((s) => s.isLoading);
+  const showLoading = !isInitialized || isLoading;
+
+  useEffect(() => {
+    if (!showLoading) {
+      // Na natywnych platformach: ukryj splash po tym jak guard zdąży nawigować.
+      const timer = setTimeout(() => SplashScreen.hideAsync(), 150);
+      return () => clearTimeout(timer);
+    }
+  }, [showLoading]);
+
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-    </Stack>
+    <View style={{ flex: 1 }}>
+      {/* Stack renderowany zawsze — żeby expo-router miał zarejestrowane trasy */}
+      <Stack screenOptions={{ headerShown: false, animation: 'none' }}>
+        <Stack.Screen name="index" />
+      </Stack>
+
+      {/* Overlay ładowania — działa na web I native.
+          Zasłania Stack dopóki dane nie są gotowe + guard nie nawigował. */}
+      {showLoading && (
+        <View style={styles.loadingOverlay}>
+          <ActivityIndicator size="large" color="#fff" />
+        </View>
+      )}
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: '#208AEF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 999,
+  },
+});

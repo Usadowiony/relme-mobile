@@ -1,0 +1,30 @@
+import { useRouter } from 'expo-router';
+import { supabase } from '../api/supabase';
+import { useAuthStore } from '../store/authStore';
+
+/**
+ * Hook wylogowania.
+ *
+ * Czyści sesję Supabase, resetuje Zustand i nawiguje na index.
+ */
+export function useLogout() {
+  const router = useRouter();
+  const setAuthData = useAuthStore((s) => s.setAuthData);
+
+  const logout = async () => {
+    try {
+      await supabase.auth.signOut();
+    } catch (error) {
+      console.warn('[Logout] Błąd wylogowywania z Supabase:', error);
+    } finally {
+      // Czyścimy store niezależnie od wyniku serwera
+      setAuthData({ session: null });
+
+      // Twardy powrót na ekran startowy
+      if (router.canDismiss()) router.dismissAll();
+      router.replace('/');
+    }
+  };
+
+  return { logout };
+}
