@@ -2,10 +2,13 @@ import { useEffect } from 'react';
 import { Session } from '@supabase/supabase-js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '../api/supabase';
+import { submitQuizResult } from '../api/quizApi';
 import { useAuthStore, Profile } from '../store/authStore';
+import { PENDING_QUIZ_SNAPSHOT_KEY } from './useQuizProgress';
+import type { QuizSubmissionPayload } from '../types/quiz.types';
 
-/** Klucz AsyncStorage — ustawiony na ekranie quizu dla niezalogowanych */
-const PENDING_QUIZ_KEY = 'PENDING_QUIZ_COMPLETION';
+/** Klucz AsyncStorage — stary (legacy) klucz z symulacji quizu */
+const LEGACY_PENDING_QUIZ_KEY = 'PENDING_QUIZ_COMPLETION';
 
 /**
  * Hook inicjalizacji autoryzacji.
@@ -13,8 +16,9 @@ const PENDING_QUIZ_KEY = 'PENDING_QUIZ_COMPLETION';
  * 1. Pobiera sesję z cache (getSession) przy starcie apki.
  * 2. Nasłuchuje zmian stanu autoryzacji (login, logout, refresh).
  * 3. Dla każdej sesji pobiera profil, quiz status i subskrypcję.
- * 4. Obsługuje pending quiz flag (AsyncStorage) — ustawianą na ekranie quizu
- *    przez niezalogowanych użytkowników, realizowaną po rejestracji.
+ * 4. Obsługuje pending quiz snapshot (AsyncStorage) — zapisywany na ekranie quizu
+ *    przez niezalogowanych użytkowników, wysyłany do bazy po rejestracji.
+ *    Zachowuje kompatybilność wsteczną ze starą flagą PENDING_QUIZ_COMPLETION.
  */
 export function useInitializeAuth() {
   const setAuthData = useAuthStore((s) => s.setAuthData);
@@ -73,20 +77,46 @@ export function useInitializeAuth() {
         }
       }
 
-      // ── 3. Pending quiz completion (z AsyncStorage) ──
-      const pendingQuiz = await AsyncStorage.getItem(PENDING_QUIZ_KEY);
+      // ── 3. Pending quiz snapshot (nowy format) ──
+      if (!quizCompleted) {
+        const pendingSnapshot = await AsyncStorage.getItem(PENDING_QUIZ_SNAPSHOT_KEY);
 
-      if (pendingQuiz === 'true' && !quizCompleted) {
-        console.log('[Auth] Przetwarzam oczekujące ukończenie quizu...');
-        const { error: rpcError } = await supabase.rpc('complete_quiz');
+        if (pendingSnapshot) {
+          console.log('[Auth] Znaleziono pending quiz snapshot, wysyłam do bazy...');
+          try {
+            const payload: QuizSubmissionPayload = JSON.parse(pendingSnapshot);
+            const result = await submitQuizResult(payload);
 
-        if (!rpcError) {
-          quizCompleted = true;
-          console.log('[Auth] ✅ Quiz oznaczony jako ukończony przez RPC');
-        } else {
-          console.warn('[Auth] Błąd RPC complete_quiz:', rpcError.message);
+            if (result.success) {
+              quizCompleted = true;
+              console.log('[Auth] ✅ Quiz snapshot wysłany przez submit_quiz_result_rpc');
+            } else {
+              console.warn('[Auth] Błąd submit_quiz_result_rpc:', result.error);
+            }
+          } catch (parseErr) {
+            console.warn('[Auth] Błąd parsowania pending snapshot:', parseErr);
+          }
+          await AsyncStorage.removeItem(PENDING_QUIZ_SNAPSHOT_KEY);
+          await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
         }
-        await AsyncStorage.removeItem(PENDING_QUIZ_KEY);
+      }
+
+      // ── 3b. Fallback: stary format (legacy flaga) ──
+      if (!quizCompleted) {
+        const legacyPending = await AsyncStorage.getItem(LEGACY_PENDING_QUIZ_KEY);
+
+        if (legacyPending === 'true') {
+          console.log('[Auth] Fallback: przetwarzam starą flagę PENDING_QUIZ_COMPLETION...');
+          const { error: rpcError } = await supabase.rpc('complete_quiz');
+
+          if (!rpcError) {
+            quizCompleted = true;
+            console.log('[Auth] ✅ Quiz oznaczony jako ukończony przez complete_quiz (legacy)');
+          } else {
+            console.warn('[Auth] Błąd RPC complete_quiz:', rpcError.message);
+          }
+          await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
+        }
       }
 
       // ── 4. Subskrypcja ──
