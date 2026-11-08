@@ -8,7 +8,7 @@
 
 | Warstwa        | Technologia                          |
 |----------------|--------------------------------------|
-| Framework      | React Native + Expo SDK 56           |
+| Framework      | React Native + Expo SDK 58           |
 | Routing        | Expo Router (file-based, typed)      |
 | State          | Zustand                              |
 | Backend        | Supabase (Auth + PostgreSQL + RLS)   |

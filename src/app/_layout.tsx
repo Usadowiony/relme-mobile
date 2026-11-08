@@ -46,7 +46,7 @@ export default function RootLayout() {
 
 const styles = StyleSheet.create({
   loadingOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: '#208AEF',
     justifyContent: 'center',
     alignItems: 'center',
