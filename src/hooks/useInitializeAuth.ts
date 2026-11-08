@@ -10,6 +10,8 @@ import type { QuizSubmissionPayload } from '../types/quiz.types';
 /** Klucz AsyncStorage — stary (legacy) klucz z symulacji quizu */
 const LEGACY_PENDING_QUIZ_KEY = 'PENDING_QUIZ_COMPLETION';
 
+let pendingQuizPromise: Promise<boolean> | null = null;
+
 /**
  * Hook inicjalizacji autoryzacji.
  * 
@@ -77,45 +79,79 @@ export function useInitializeAuth() {
         }
       }
 
-      // ── 3. Pending quiz snapshot (nowy format) ──
+      // ── 3. Pending quiz snapshot (nowy format) & 3b. Fallback ──
       if (!quizCompleted) {
-        const pendingSnapshot = await AsyncStorage.getItem(PENDING_QUIZ_SNAPSHOT_KEY);
+        if (pendingQuizPromise) {
+          console.log('[Auth] Czekam na zakończenie wysyłania snapshotu przez inną instancję...');
+          const wasCompleted = await pendingQuizPromise;
+          if (wasCompleted) quizCompleted = true;
+        } else {
+          pendingQuizPromise = (async () => {
+            let processedCompleted = false;
 
-        if (pendingSnapshot) {
-          console.log('[Auth] Znaleziono pending quiz snapshot, wysyłam do bazy...');
-          try {
-            const payload: QuizSubmissionPayload = JSON.parse(pendingSnapshot);
-            const result = await submitQuizResult(payload);
+            // Nowy format
+            const pendingSnapshot = await AsyncStorage.getItem(PENDING_QUIZ_SNAPSHOT_KEY);
+            if (pendingSnapshot) {
+              console.log('[Auth] Znaleziono pending quiz snapshot, wysyłam do bazy...');
+              try {
+                const payload: QuizSubmissionPayload = JSON.parse(pendingSnapshot);
+                const result = await submitQuizResult(payload);
 
-            if (result.success) {
-              quizCompleted = true;
-              console.log('[Auth] ✅ Quiz snapshot wysłany przez submit_quiz_result_rpc');
-            } else {
-              console.warn('[Auth] Błąd submit_quiz_result_rpc:', result.error);
+                if (result.success) {
+                  console.log('[Auth] ✅ Quiz snapshot wysłany przez submit_quiz_result_rpc');
+                  await AsyncStorage.removeItem(PENDING_QUIZ_SNAPSHOT_KEY);
+                  await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
+                  processedCompleted = true;
+                } else {
+                  if (result.error?.includes('już ukończył quiz') || result.error?.includes('already')) {
+                    console.log('[Auth] ✅ Użytkownik już ukończył quiz w bazie. Usuwam snapshot.');
+                    await AsyncStorage.removeItem(PENDING_QUIZ_SNAPSHOT_KEY);
+                    await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
+                    processedCompleted = true;
+                  } else {
+                    console.warn('[Auth] Błąd submit_quiz_result_rpc:', result.error);
+                    // Błąd np. sieciowy – nie usuwamy snapshotu, ponowimy później
+                  }
+                }
+              } catch (parseErr) {
+                console.warn('[Auth] Błąd parsowania pending snapshot:', parseErr);
+                await AsyncStorage.removeItem(PENDING_QUIZ_SNAPSHOT_KEY);
+                await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
+              }
             }
-          } catch (parseErr) {
-            console.warn('[Auth] Błąd parsowania pending snapshot:', parseErr);
+
+            // Fallback (jeśli nowy format nie rozwiązał problemu)
+            if (!processedCompleted) {
+              const legacyPending = await AsyncStorage.getItem(LEGACY_PENDING_QUIZ_KEY);
+              if (legacyPending === 'true') {
+                console.log('[Auth] Fallback: przetwarzam starą flagę PENDING_QUIZ_COMPLETION...');
+                const { error: rpcError } = await supabase.rpc('complete_quiz');
+
+                if (!rpcError) {
+                  console.log('[Auth] ✅ Quiz oznaczony jako ukończony przez complete_quiz (legacy)');
+                  await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
+                  processedCompleted = true;
+                } else {
+                  if (rpcError.message?.includes('już ukończył quiz') || rpcError.message?.includes('already')) {
+                    console.log('[Auth] ✅ Użytkownik już ukończył quiz w bazie (legacy). Usuwam flagę.');
+                    await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
+                    processedCompleted = true;
+                  } else {
+                    console.warn('[Auth] Błąd RPC complete_quiz:', rpcError.message);
+                  }
+                }
+              }
+            }
+
+            return processedCompleted;
+          })();
+
+          try {
+            const wasCompleted = await pendingQuizPromise;
+            if (wasCompleted) quizCompleted = true;
+          } finally {
+            pendingQuizPromise = null;
           }
-          await AsyncStorage.removeItem(PENDING_QUIZ_SNAPSHOT_KEY);
-          await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
-        }
-      }
-
-      // ── 3b. Fallback: stary format (legacy flaga) ──
-      if (!quizCompleted) {
-        const legacyPending = await AsyncStorage.getItem(LEGACY_PENDING_QUIZ_KEY);
-
-        if (legacyPending === 'true') {
-          console.log('[Auth] Fallback: przetwarzam starą flagę PENDING_QUIZ_COMPLETION...');
-          const { error: rpcError } = await supabase.rpc('complete_quiz');
-
-          if (!rpcError) {
-            quizCompleted = true;
-            console.log('[Auth] ✅ Quiz oznaczony jako ukończony przez complete_quiz (legacy)');
-          } else {
-            console.warn('[Auth] Błąd RPC complete_quiz:', rpcError.message);
-          }
-          await AsyncStorage.removeItem(LEGACY_PENDING_QUIZ_KEY);
         }
       }
 
