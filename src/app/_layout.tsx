@@ -2,6 +2,7 @@ import '@/global.css';
 import { useEffect } from 'react';
 import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { Stack } from 'expo-router';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as SplashScreen from 'expo-splash-screen';
 import { useInitializeAuth } from '../hooks/useInitializeAuth';
 import { useAuthGuard } from '../hooks/useAuthGuard';
@@ -27,7 +28,7 @@ export default function RootLayout() {
   }, [showLoading]);
 
   return (
-    <View style={{ flex: 1 }}>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       {/* Stack renderowany zawsze — żeby expo-router miał zarejestrowane trasy */}
       <Stack screenOptions={{ headerShown: false, animation: 'none' }}>
         <Stack.Screen name="index" />
@@ -40,7 +41,7 @@ export default function RootLayout() {
           <ActivityIndicator size="large" color="#fff" />
         </View>
       )}
-    </View>
+    </GestureHandlerRootView>
   );
 }
 
