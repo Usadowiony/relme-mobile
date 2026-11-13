@@ -8,17 +8,17 @@ import type { QuizData, QuizVersion, Question, Answer, AnswerTag, QuizSubmission
 /**
  * Pobiera aktualnie opublikowany quiz (status = 'live').
  *
- * Wykonuje dwa zapytania:
- * 1. quiz_versions WHERE status = 'live'
- * 2. questions + answers + answer_tags + tags dla pytań z layout_data
+ * Od T5.3 wersja zawiera zamrożoną treść (`content`): pytania, odpowiedzi
+ * i punktację z chwili zapisania wersji. Dlatego wystarcza jedno zapytanie,
+ * a edycje biblioteki pytań w panelu admina nie trafiają do użytkowników,
+ * dopóki admin nie opublikuje nowej wersji.
  *
  * Zwraca QuizData lub null jeśli brak opublikowanego quizu.
  */
 export async function fetchPublishedQuiz(): Promise<QuizData | null> {
-  // ── 1. Pobierz wersję live ──
   const { data: versionData, error: versionError } = await supabase
     .from('quiz_versions')
-    .select('id, name, status, layout_data, question_count, published_at')
+    .select('id, name, status, layout_data, content, question_count, published_at')
     .eq('status', 'live')
     .single();
 
@@ -28,8 +28,6 @@ export async function fetchPublishedQuiz(): Promise<QuizData | null> {
   }
 
   const version = versionData as QuizVersion;
-
-  // ── 2. Wyciągnij unikalne question_id z layout_data ──
   const questionIds = extractQuestionIds(version.layout_data);
 
   if (questionIds.length === 0) {
@@ -37,64 +35,33 @@ export async function fetchPublishedQuiz(): Promise<QuizData | null> {
     return null;
   }
 
-  // ── 3. Pobierz pytania z odpowiedziami i tagami ──
-  // Hint !question_id — tabela answers ma wiele FK do questions
-  // (question_id + next_question_id/target_path_id), PostgREST wymaga disambiguation
-  const { data: questionsData, error: questionsError } = await supabase
-    .from('questions')
-    .select(`
-      id,
-      content,
-      question_type,
-      media_id,
-      media_assets (
-        file_url
-      ),
-      answers!question_id (
-        id,
-        question_id,
-        content,
-        answer_tags (
-          tag_id,
-          points,
-          tags (
-            slug
-          )
-        )
-      )
-    `)
-    .in('id', questionIds);
-
-  if (questionsError) {
-    console.error('[QuizAPI] Błąd pobierania pytań:', questionsError.message);
-    return null;
-  }
-
-  // ── 4. Mapuj do płaskiej struktury ──
+  // ── Mapuj zamrożoną treść do płaskiej struktury ──
   const questionsMap: Record<string, Question> = {};
 
-  for (const raw of (questionsData ?? [])) {
-    const answers: Answer[] = (raw.answers ?? []).map((a: any) => ({
+  for (const id of questionIds) {
+    const raw = version.content?.questions?.[id];
+    if (!raw) {
+      console.warn('[QuizAPI] Brak pytania w treści wersji:', id);
+      continue;
+    }
+
+    const answers: Answer[] = raw.answers.map(a => ({
       id: a.id,
-      question_id: a.question_id,
+      question_id: raw.id,
       content: a.content,
-      tags: (a.answer_tags ?? []).map((at: any): AnswerTag => ({
-        tag_id: at.tag_id,
-        tag_slug: at.tags?.slug ?? '',
-        points: at.points,
+      tags: a.tags.map((t): AnswerTag => ({
+        tag_id: t.tag_id,
+        tag_slug: t.tag_slug,
+        points: t.points,
       })),
     }));
-
-    if (raw.media_assets) {
-      console.log('[QuizAPI] raw.media_assets dla', raw.id, ':', JSON.stringify(raw.media_assets));
-    }
 
     questionsMap[raw.id] = {
       id: raw.id,
       content: raw.content,
       question_type: raw.question_type,
-      media_id: raw.media_id,
-      media_assets: raw.media_assets,
+      media_id: null,
+      media_assets: raw.media_url ? { file_url: raw.media_url } : null,
       answers,
     };
   }
@@ -105,8 +72,10 @@ export async function fetchPublishedQuiz(): Promise<QuizData | null> {
 /**
  * Wysyła wynik quizu przez gotowe RPC.
  * Procedura automatycznie:
+ * - sprawdza odpowiedzi względem zamrożonej wersji quizu i sama liczy wynik
+ *   (od T5.3 przesłany `snapshot` jest ignorowany — punkty bierze z bazy)
  * - zapisuje do quiz_submissions + submission_answers
- * - ustawia quiz_completed = true w profilu
+ * - ustawia quiz_completed = true w user_quiz_status
  */
 export async function submitQuizResult(payload: QuizSubmissionPayload): Promise<{ success: boolean; error?: string }> {
   const { error } = await supabase.rpc('submit_quiz_result_rpc', {

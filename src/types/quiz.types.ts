@@ -42,11 +42,28 @@ export interface Question {
   answers: Answer[];
 }
 
+/**
+ * Zamrożona treść wersji (quiz_versions.content, od T5.3): pytania,
+ * odpowiedzi i punktacja tagów z chwili zapisania wersji. Edycje biblioteki
+ * w panelu admina nie trafiają do użytkowników, dopóki nie zostanie
+ * opublikowana nowa wersja.
+ */
+export interface QuizVersionContent {
+  questions: Record<string, {
+    id: string;
+    content: string;
+    question_type: QuestionType;
+    media_url: string | null;
+    answers: { id: string; content: string; tags: { tag_id: string; tag_slug: string; points: number }[] }[];
+  }>;
+}
+
 export interface QuizVersion {
   id: string;
   name: string;
   status: 'draft' | 'live' | 'archived';
   layout_data: LayoutItem[];
+  content: QuizVersionContent;
   question_count: number;
   published_at: string | null;
 }
