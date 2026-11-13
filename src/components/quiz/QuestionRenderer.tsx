@@ -1,6 +1,6 @@
 import React, { useCallback, useMemo } from 'react';
 import { View, Text, StyleSheet, ScrollView, Image } from 'react-native';
-import Animated, { FadeIn, FadeOut, SlideInRight, SlideInLeft, SlideOutLeft, SlideOutRight } from 'react-native-reanimated';
+import Animated, { FadeOut, withTiming } from 'react-native-reanimated';
 import { QuizChoiceButton } from './QuizChoiceButton';
 import { QuizSlider } from './QuizSlider';
 import type { Question, ScaleLabels } from '../../types/quiz.types';
@@ -13,10 +13,15 @@ import type { Question, ScaleLabels } from '../../types/quiz.types';
 // - multi  → MultiChoiceRenderer (checkbox, maks. 3)
 // - scale  → ScaleRenderer (suwak 1-10)
 //
-// Animacje slide left/right w zależności od direction.
+// Przejście: fade + lekkie przesunięcie (24 px) w stronę zależną od direction.
 // ─────────────────────────────────────────────────────────────
 
 const MAX_MULTI_SELECTIONS = 3;
+
+// Przejście między pytaniami: ile px przesuwa się nowe pytanie i jak długo
+const ENTER_OFFSET = 24;
+const ENTER_DURATION = 220;
+const EXIT_DURATION = 120;
 
 interface Props {
   question: Question;
@@ -34,13 +39,27 @@ export function QuestionRenderer({
   direction,
   questionKey,
 }: Props) {
-  const entering = direction === 1
-    ? SlideInRight.duration(300).springify().damping(20)
-    : SlideInLeft.duration(300).springify().damping(20);
+  // Subtelne przejście: fade + lekki dosunięcie w poziomie (bez sprężyny i bez
+  // wyjeżdżania poza ekran). Wyjście to sam fade — kierunek starego widoku bywa
+  // nieaktualny, a przy krótkim fade'zie nie jest potrzebny.
+  const entering = useMemo(
+    () => () => {
+      'worklet';
+      return {
+        initialValues: {
+          opacity: 0,
+          transform: [{ translateX: direction * ENTER_OFFSET }],
+        },
+        animations: {
+          opacity: withTiming(1, { duration: ENTER_DURATION }),
+          transform: [{ translateX: withTiming(0, { duration: ENTER_DURATION }) }],
+        },
+      };
+    },
+    [direction],
+  );
 
-  const exiting = direction === 1
-    ? SlideOutLeft.duration(250)
-    : SlideOutRight.duration(250);
+  const exiting = FadeOut.duration(EXIT_DURATION);
 
   const hintText = useMemo(() => {
     switch (question.question_type) {
