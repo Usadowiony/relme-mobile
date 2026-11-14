@@ -1,0 +1,1 @@
+export { CommunityPollBlock } from './CommunityPollBlock';

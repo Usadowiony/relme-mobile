@@ -1,4 +1,5 @@
-import { View, Text, Button } from 'react-native';
+import { View, Text, Button, Pressable } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useLogout } from '../../hooks/useLogout';
 import { useAuthStore } from '../../store/authStore';
 
@@ -7,6 +8,7 @@ import { useAuthStore } from '../../store/authStore';
  * z kompletnym profilem i wybranym planem.
  */
 export default function Dashboard() {
+  const router = useRouter();
   const { logout } = useLogout();
   const { profile, subscriptionTier } = useAuthStore();
 
@@ -22,6 +24,19 @@ export default function Dashboard() {
         <Text style={{ fontSize: 16, color: 'gray' }}>Twój plan</Text>
         <Text style={{ fontSize: 20, fontWeight: 'bold', marginTop: 5 }}>{planLabel}</Text>
       </View>
+
+      <Pressable onPress={() => router.push('/modules')} accessibilityRole="button">
+        <View
+          style={{
+            paddingVertical: 16,
+            paddingHorizontal: 48,
+            borderRadius: 14,
+            backgroundColor: '#208AEF',
+          }}
+        >
+          <Text style={{ fontSize: 17, fontWeight: '700', color: '#FFFFFF' }}>📚 Moduły</Text>
+        </View>
+      </Pressable>
 
       <View style={{ marginTop: 40 }}>
         <Button title="Wyloguj się" onPress={logout} color="red" />

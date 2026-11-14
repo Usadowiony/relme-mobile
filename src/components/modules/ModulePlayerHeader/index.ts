@@ -1,0 +1,1 @@
+export { ModulePlayerHeader } from './ModulePlayerHeader';

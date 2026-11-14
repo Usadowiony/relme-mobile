@@ -1,0 +1,1 @@
+export { PatternDetectorBlock } from './PatternDetectorBlock';

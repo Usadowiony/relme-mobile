@@ -4,6 +4,8 @@ import { View, ActivityIndicator, StyleSheet } from 'react-native';
 import { Stack } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import * as SplashScreen from 'expo-splash-screen';
+import { useFonts } from 'expo-font';
+import { fontAssets } from '../theme';
 import { useInitializeAuth } from '../hooks/useInitializeAuth';
 import { useAuthGuard } from '../hooks/useAuthGuard';
 import { useAuthStore } from '../store/authStore';
@@ -17,7 +19,10 @@ export default function RootLayout() {
 
   const isInitialized = useAuthStore((s) => s.isInitialized);
   const isLoading = useAuthStore((s) => s.isLoading);
-  const showLoading = !isInitialized || isLoading;
+  // Błąd ładowania czcionek nie blokuje aplikacji (spadnie na czcionkę systemową).
+  const [fontsLoaded, fontError] = useFonts(fontAssets);
+  const fontsReady = fontsLoaded || !!fontError;
+  const showLoading = !isInitialized || isLoading || !fontsReady;
 
   useEffect(() => {
     if (!showLoading) {

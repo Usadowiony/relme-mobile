@@ -1,0 +1,1 @@
+export { ResultHeading } from './ResultHeading';
