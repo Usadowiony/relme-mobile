@@ -1,0 +1,248 @@
+// ─────────────────────────────────────────────────────────────
+// Kolory RELME – jedyne miejsce z wartościami hex.
+// W komponentach używaj `colors.*`, nigdy surowego hexa.
+// Nazwy wg nazewnictwa autora z Figmy (primary, primary-darken, neutral,
+// light-dark…); część pokrywa się z panelem web: relme-web/src/index.css.
+// ─────────────────────────────────────────────────────────────
+
+export const colors = {
+  // ── Marka ──
+  /** primary – główne przyciski (CTA „Dalej”). */
+  primary: '#276E7D',
+  /** primary-darken – wypełnione kafelki postępu, akcenty (web: --color-primary). */
+  primaryDarken: '#245A65',
+  /** Jaśniejszy odcień primary – druga faza pulsowania aktywnego kafelka. */
+  primarySoft: '#4C8996',
+  /** Mały nagłówek z ikoną nad pytaniem (np. sondaż: „Twoja odpowiedź…”). */
+  primaryLabel: '#2E6E7B',
+
+  // ── Tła ──
+  /** neutral – góra gradientu tła, tekst na przyciskach primary. */
+  neutral: '#F5F5F5',
+  white: '#FFFFFF',
+  /** gray – puste kafelki postępu, nieaktywne tła (web: --color-gray). */
+  gray: '#EEEEEC',
+  /** Przyciemnienie tła pod popupem. */
+  backdrop: 'rgba(0,0,0,0.45)',
+
+  // ── Tekst i ikony ──
+  /** black – tekst prowadzący w kartach (web: --color-black). */
+  black: '#0E0F10',
+  /** Nagłówki bloków. */
+  heading: '#202020',
+  /** dark – tekst nad paskiem postępu (web: --color-dark). */
+  dark: '#1A1B1E',
+  /** Tekst list i treści w kartach (w Figmie też „dark”). */
+  textDark: '#272727',
+  /** light-dark – ikony sterujące. */
+  lightDark: '#363636',
+  /** Tekst pomocniczy, np. „Liczba odpowiedzi:”. */
+  textMuted: '#404040',
+
+  // ── Karty treści ──
+  /** Ramka białej karty (np. karta sondażu). */
+  cardBorder: '#EBEBEB',
+
+  // ── Odpowiedzi do wyboru (np. sondaż) ──
+  optionSurface: '#EBEDEE',
+  /** Ramka i „spód” (twardy cień) odpowiedzi. */
+  optionBorder: '#E0E0E0',
+  /** Wybrana odpowiedź: tło primary, ta ramka i taki sam „spód”. */
+  optionSelectedBorder: '#397C8B',
+  /** Koło ze wskaźnikiem na wypełnionym kafelku odpowiedzi (quiz): biel 22%. */
+  indicatorOnFilled: 'rgba(255, 255, 255, 0.22)',
+  /** Pasek wyniku (%): ramka toru w zwykłej odpowiedzi. */
+  resultTrackBorder: '#E9E9E9',
+  /** Pasek wyniku w wybranej odpowiedzi: tor i jego ramka (wypełnienie białe). */
+  resultTrackSelected: '#94BAC2',
+  resultTrackSelectedBorder: '#287282',
+
+  // ── Negatywne (np. karta „Zamiast”) ──
+  negative: '#FF5555',
+  negativeBorder: '#FCDFDD',
+  negativeSurface: '#FEFCFB',
+
+  // ── Pozytywne (np. karta „Skup się na”) ──
+  positive: '#3C9172',
+  positiveBorder: '#BBDED7',
+  /** Odczytane z mockupu – do potwierdzenia przez autora. */
+  positiveSurface: '#FBFBF9',
+
+  // ── Widżet (shared/Callout) – jeden w całej aplikacji (decyzja autora 14.11.2026) ──
+  // Wariant: akcent (ikona + tytuł), tekst treści, tło, ramka, plamy w tle.
+  /** remember – „Zapamiętaj” (indygo). */
+  remember: '#4F46E5',
+  rememberText: '#120B6B',
+  rememberSurface: '#EEF2FF',
+  rememberBorder: '#DEE4FA',
+  rememberBlob: '#EFEEF9',
+  /** info – „Warto wiedzieć” (niebieski). */
+  info: '#3595FB',
+  infoText: '#225284',
+  infoSurface: '#EFF7FE',
+  infoBorder: '#DEE4FA',
+  infoBlob: '#E6F3FF',
+  /** golden – „Złota zasada” (bursztyn). */
+  golden: '#FFAE00',
+  goldenText: '#705419',
+  goldenSurface: '#FEF6EC',
+  goldenBorder: '#F0E1CE',
+  goldenBlob: '#FFF1DF',
+
+  // ── Czat (Messenger) ──
+  /** Tekst dymków rozmówcy, nagłówki ćwiczenia, opisy wyniku. */
+  chatText: '#2E3437',
+  /** Tło dymka rozmówcy i przycisków obrysowanych. */
+  chatSurface: '#FBFBFB',
+  /** Tekst niezaznaczonej odpowiedzi do wyboru. */
+  chatOptionText: '#272B2D',
+  /** Zaznaczona odpowiedź: ramka, „spód” i tło kółka z ptaszkiem. */
+  chatOptionSelectedBorder: '#7BACB7',
+  /** Linia i napis separatora („JAK ODPOWIESZ?”, „WYJAŚNIENIE”). */
+  dividerLine: '#ADADAD',
+  dividerLabel: '#9A9A9A',
+
+  // ── Wynik ćwiczenia: prawidłowo / błędnie ──
+  correct: '#36BC4F',
+  correctSurface: '#F5FFF7',
+  correctIconSurface: '#DBFFE2',
+  /** Błędna odpowiedź: tekst i ramka dymka, ikona ostrzeżenia. */
+  wrong: '#C84E4E',
+  /** Ikona ✕ przy błędnej odpowiedzi. */
+  wrongIcon: '#FF6D6D',
+  wrongSurface: '#FFF3F3',
+  wrongIconSurface: '#FEDADA',
+
+  // ── Ekran wyjaśnienia ──
+  /** Nagłówki sekcji („To nie były…”, „Czas na wnioski”). */
+  resultHeading: '#252525',
+  /** Treść wyjaśnień. */
+  explanationText: '#303638',
+  /** Karta „Jak możesz odpowiedzieć lepiej?”. */
+  betterSurface: '#F5FBF8',
+  betterBorder: '#DDDDDD',
+  betterTitle: '#1D1D1D',
+  betterAccent: '#2BAD77',
+  betterBubble: '#E2F7EB',
+  betterBubbleBorder: '#C8E9D6',
+  betterBubbleText: '#262626',
+
+  // ── Styl wyjaśnień (przewodni od 14.11.2026, Figma: „Cwiczenie lejek explain”) ──
+  /** Nagłówki: wynik, „Czas na wnioski”, tytuły kroków reakcji. */
+  ink: '#0F182C',
+  /** Opis pod nagłówkiem wyniku / wniosków. */
+  inkMuted: '#454D59',
+  /** Cytat obrazu sytuacji, numery kroków reakcji. */
+  inkSlate: '#475569',
+  /** Treść wyjaśnienia odpowiedzi w krokach. */
+  inkBody: '#3A464C',
+  /** Separator z napisem („WYJAŚNIENIE”) w nowym stylu. */
+  softDividerLine: '#E5E5E5',
+  softDividerLabel: '#BCBCBC',
+  /** Ramka z cytatem („Przypomnijmy obraz sytuacji”). */
+  quoteSurface: '#F8FAFC',
+  quoteBorder: '#EBEEF3',
+  quoteIcon: '#B0B9C5',
+  /** Werdykt odpowiedzi: ramka/kółko i tekst (dobrze / źle). */
+  verdictCorrect: '#23BC7F',
+  verdictCorrectText: '#1E9C6A',
+  verdictWrong: '#E83957',
+  verdictWrongText: '#DA304D',
+  /** Ptaszek / ✕ na kolorowym kółku werdyktu. */
+  verdictMark: '#F1F8F3',
+  /** Pasek „Wybrano…” (błąd): tekst i ikona. */
+  wrongDeep: '#AE2E4E',
+  /** Karta „Jak powinna wyglądać reakcja?”: plakietka, ikona, kółka etapów, linia. */
+  reactionBadge: '#D9D7FF',
+  reactionIcon: '#564DF9',
+  reactionStep: '#E2E8F0',
+  /** Szare elementy wyłączone: ramka listy, zablokowany krok, linia osi czasu. */
+  muted: '#A7AEB7',
+  /** Wyłączony przycisk pełny („Sprawdź odpowiedzi” przed wyborem). */
+  disabledSurface: '#E4E4E7',
+  /** Ramka pod przyciskiem pełnym w wyjaśnieniu. */
+  primaryEdge: '#284D55',
+
+  // ── Ćwiczenia z krokami (Dziennik myśli, Komunikat JA) ──
+  /** Krok zaliczony / zaznaczona odpowiedź / ramka obrazu sytuacji. */
+  stepDone: '#3C8898',
+  /** Krok bieżący (do wyboru). */
+  stepActive: '#7FB1BC',
+  /** Przerywana oś między krokami: za zaliczonym krokiem / dalej. */
+  stepLineDone: '#8BB8C2',
+  stepLine: '#CCCCCC',
+  /** Lista do wyboru: tło pola, zaznaczone tło, separator, etykieta, opis. */
+  selectSurface: '#FCFCFC',
+  selectSelectedSurface: '#F3FCFD',
+  selectDivider: '#DCE1E6',
+  selectLabel: '#484848',
+  selectDescription: '#7B7C7E',
+  /** Ramka obrazu sytuacji (wersja bez ilustracji). */
+  situationBorder: '#348292',
+  /** Ozdobne bloby karty obrazu sytuacji (kolor z przezroczystością). */
+  situationBlobCircle: 'rgba(64, 197, 224, 0.06)',
+  situationBlobDark: 'rgba(39, 73, 80, 0.09)',
+  situationBlobTeal: 'rgba(0, 133, 161, 0.08)',
+
+  // ── Komunikat JA ──
+  /** Ramka panelu „Treść odpowiedzi:” (tło: primary). */
+  messagePanelBorder: '#27606C',
+  /** Wygaszenie treści nad przypiętym panelem (biel → przezroczystość). */
+  messagePanelFade: '#FFFFFF',
+
+  // ── Detektor wzorców (Figma 1067:1374; wartości jak w relme-web pattern-detector/theme.ts) ──
+  /** Neutralny fragment wypowiedzi (do oznaczenia): tło i kreska pod spodem. */
+  patternNeutral: '#EEEFEF',
+  patternNeutralLine: '#DCDEDE',
+  /** Red flag: akcent (ikona, kółko, tytuł), tło fragmentu, kreska / ramka, tło ramki wyjaśnienia. */
+  patternRed: '#E0484F',
+  patternRedSurface: '#FCE1E1',
+  patternRedLine: '#F2A3A3',
+  patternRedBox: '#FDF2F2',
+  /** Red flag po sprawdzeniu – stonowane oznaczenie (decyzja autora 14.11.2026). */
+  patternRedMutedSurface: '#F6EEEE',
+  patternRedMutedLine: '#E2C6C7',
+  /** Green flag: jak wyżej. */
+  patternGreen: '#3AA66B',
+  patternGreenSurface: '#E1F3E7',
+  patternGreenLine: '#A6D9B8',
+  patternGreenBox: '#F2FAF5',
+  patternGreenMutedSurface: '#EDF3EF',
+  patternGreenMutedLine: '#C6DCCE',
+  /** Puste kółko licznika. */
+  patternDotEmpty: '#2A2A2A',
+  /** Karta „Czas na wnioski”: tło, ramka, kółko i ✓. */
+  patternConclusionSurface: '#FAFAFA',
+  patternConclusionBorder: '#E6E6E6',
+  patternConclusionBadge: '#E1F3E7',
+
+  // ── Widok wiedzy (knowledge-view; wartości jak w relme-web knowledge-view/theme.ts) ──
+  /** Wszystkie nagłówki i tytuły kroków. */
+  knowledgeHeading: '#141F36',
+  /** Cała treść (akapity, listy, opisy kroków, dymek rozmówcy). */
+  knowledgeText: '#1D232B',
+  /** Puste pole grafiki (do czasu biblioteki mediów). */
+  knowledgeImage: '#EEF1F2',
+  /** Ramka awatara w przykładzie rozmowy. */
+  knowledgeAvatarBorder: '#BABABA',
+  /** Ikony nagłówków sekcji: pytanie / błąd / dobra odpowiedź. */
+  sectionQuestion: '#564DF9',
+  sectionWrong: '#FF6D6D',
+  sectionGood: '#2BAD77',
+  /** Przykład rozmowy – dymek dobrej odpowiedzi: tło, ramka, tekst. */
+  chatGoodSurface: '#E2F7EB',
+  chatGoodBorder: '#2BAD77',
+  chatGoodText: '#12965F',
+  /** Przykład rozmowy – dymek złej odpowiedzi: tło, ramka, tekst. */
+  chatBadSurface: '#FFF3F3',
+  chatBadBorder: '#FF6060',
+  chatBadText: '#C84E4E',
+
+  // ── Stany przycisków stopki ──
+  success: '#22C55E',
+  danger: '#EF4444',
+  disabled: '#E0E0E0',
+  disabledText: '#AAAAAA',
+} as const;
+
+export type ColorToken = keyof typeof colors;

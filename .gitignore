@@ -41,3 +41,6 @@ example
 # generated native folders
 /ios
 /android
+
+# Lokalna konfiguracja MCP (zawiera project_ref Supabase)
+.mcp.json
