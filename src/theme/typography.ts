@@ -13,11 +13,18 @@ import { PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sa
 import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
 import { DMSans_500Medium } from '@expo-google-fonts/dm-sans/500Medium';
 import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
+import { Outfit_400Regular } from '@expo-google-fonts/outfit/400Regular';
+import { Outfit_600SemiBold } from '@expo-google-fonts/outfit/600SemiBold';
+import { Outfit_700Bold } from '@expo-google-fonts/outfit/700Bold';
+import { Outfit_800ExtraBold } from '@expo-google-fonts/outfit/800ExtraBold';
+import { Onest_700Bold } from '@expo-google-fonts/onest/700Bold';
+import { Onest_800ExtraBold } from '@expo-google-fonts/onest/800ExtraBold';
 import type { TextStyle } from 'react-native';
 import { colors } from './colors';
 
 // ─────────────────────────────────────────────────────────────
-// Typografia RELME: Manrope, Plus Jakarta Sans, DM Sans.
+// Typografia RELME: Manrope, Plus Jakarta Sans, DM Sans; od T7 (główne
+// widoki: ścieżka, pasek zakładek) Outfit i Onest – wg CSS z Figmy 01.12.2026.
 // W React Native grubość wybiera się przez fontFamily (osobny plik
 // na każdą grubość), a nie przez fontWeight – stąd mapa `fonts`.
 // Ładujemy tylko używane grubości; nowa grubość = import tutaj + wpis w mapie.
@@ -42,6 +49,12 @@ export const fontAssets = {
   DMSans_400Regular,
   DMSans_500Medium,
   DMSans_700Bold,
+  Outfit_400Regular,
+  Outfit_600SemiBold,
+  Outfit_700Bold,
+  Outfit_800ExtraBold,
+  Onest_700Bold,
+  Onest_800ExtraBold,
 };
 
 export const fonts = {
@@ -65,6 +78,18 @@ export const fonts = {
     regular: 'DMSans_400Regular',
     medium: 'DMSans_500Medium',
     bold: 'DMSans_700Bold',
+  },
+  /** Główne widoki (ścieżka, nagłówki ekranów, popup modułu). */
+  outfit: {
+    regular: 'Outfit_400Regular',
+    semibold: 'Outfit_600SemiBold',
+    bold: 'Outfit_700Bold',
+    extrabold: 'Outfit_800ExtraBold',
+  },
+  /** Podpisy dolnego paska zakładek. */
+  onest: {
+    bold: 'Onest_700Bold',
+    extrabold: 'Onest_800ExtraBold',
   },
 } as const;
 
@@ -130,6 +155,14 @@ export const textStyles = {
     fontFamily: fonts.jakarta.regular,
     fontSize: 13,
     lineHeight: 18,
+  },
+  /** Tytuł ekranu głównego (nad nim zakreślacz) – Figma „Zakreślacz – tytuły ekranów”. */
+  screenTitle: {
+    fontFamily: fonts.outfit.bold,
+    fontSize: 26,
+    lineHeight: 31,
+    letterSpacing: -0.56,
+    color: colors.pathInk,
   },
   /** Tekst głównego przycisku (CTA). */
   button: {

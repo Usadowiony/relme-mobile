@@ -11,7 +11,7 @@ import { useAuthStore } from '../store/authStore';
  * ├─ Email niezweryfikowany (provider email) → /email-verify
  * ├─ Profil niekompletny → /quiz-result-1
  * ├─ Brak subskrypcji   → /plan-intro-1
- * └─ Wszystko OK         → /dashboard
+ * └─ Wszystko OK         → /sciezka (zakładki)
  */
 export function useAuthGuard() {
   const { session, user, profile, quizCompleted, subscriptionTier, isInitialized, isLoading } =
@@ -100,10 +100,10 @@ export function useAuthGuard() {
     }
 
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-    // ETAP 5: Wszystko kompletne → Dashboard
+    // ETAP 5: Wszystko kompletne → ekran Ścieżka (zakładki)
     // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
     if (!inMain) {
-      router.replace('/dashboard');
+      router.replace('/sciezka');
     }
   }, [isInitialized, isLoading, session, user, profile, quizCompleted, subscriptionTier, segments]);
 }

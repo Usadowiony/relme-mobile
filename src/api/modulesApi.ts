@@ -15,15 +15,6 @@ import type {
 // Postęp: jeden wiersz na (user_id, module_id) → upsert.
 // ─────────────────────────────────────────────────────────────
 
-export type ModuleStatus =
-  | { kind: 'new'; totalViews: number }
-  | { kind: 'in-progress'; currentIndex: number; totalViews: number }
-  | { kind: 'completed' };
-
-export type ModuleListEntry = Pick<Module, 'id' | 'title' | 'description'> & {
-  status: ModuleStatus;
-};
-
 export type ModulePlayback = {
   module: Pick<Module, 'id' | 'title'>;
   versionId: string;
@@ -43,74 +34,27 @@ export function viewIndexOf(views: ModuleView[], viewId: string | null | undefin
   return index < 0 ? 0 : index;
 }
 
-function statusOf(progress: ModuleProgress | undefined, views: ModuleView[]): ModuleStatus {
-  if (!progress) return { kind: 'new', totalViews: views.length };
-  if (progress.completed_at) return { kind: 'completed' };
-  return {
-    kind: 'in-progress',
-    currentIndex: viewIndexOf(views, progress.current_node_id),
-    totalViews: views.length,
-  };
-}
-
-/** Lista opublikowanych modułów ze statusem zalogowanego użytkownika. */
-export async function fetchModuleList(): Promise<ModuleListEntry[]> {
-  const [modulesRes, progressRes] = await Promise.all([
-    supabase
-      .from('modules')
-      .select('id, title, description, live_version_id')
-      .not('live_version_id', 'is', null)
-      .order('created_at', { ascending: true }),
-    supabase.from('module_progress').select('*'),
-  ]);
-
-  if (modulesRes.error) throw modulesRes.error;
-  if (progressRes.error) throw progressRes.error;
-
-  const modules = modulesRes.data as Pick<Module, 'id' | 'title' | 'description' | 'live_version_id'>[];
-  const progressByModule = new Map(
-    (progressRes.data as ModuleProgress[]).map((p) => [p.module_id, p]),
-  );
-
-  // Wersja, którą pokazujemy w statusie: ta z postępu, a bez postępu – live.
-  const versionIdFor = (m: (typeof modules)[number]) =>
-    progressByModule.get(m.id)?.module_version_id ?? m.live_version_id!;
-
-  const versionIds = [...new Set(modules.map(versionIdFor))];
-  const versionsById = new Map<string, VersionRow>();
-
-  if (versionIds.length > 0) {
-    const { data, error } = await supabase
-      .from('module_versions')
-      .select('id, flow_data')
-      .in('id', versionIds);
-    if (error) throw error;
-    for (const v of data as VersionRow[]) versionsById.set(v.id, v);
-  }
-
-  return modules.map((m) => {
-    const views = viewsOf(versionsById.get(versionIdFor(m))?.flow_data);
-    return {
-      id: m.id,
-      title: m.title,
-      description: m.description,
-      status: statusOf(progressByModule.get(m.id), views),
-    };
-  });
-}
-
 /**
  * Dane odtwarzacza. Kto ma postęp, dostaje swoją wersję (także po ukończeniu –
  * powtórka idzie na tej samej wersji). Nowy start = aktualna wersja live.
  */
 export async function fetchModulePlayback(moduleId: string): Promise<ModulePlayback | null> {
+  const { data: auth } = await supabase.auth.getSession();
+  const userId = auth.session?.user.id ?? '';
+
   const [moduleRes, progressRes] = await Promise.all([
     supabase
       .from('modules')
       .select('id, title, live_version_id')
       .eq('id', moduleId)
       .maybeSingle(),
-    supabase.from('module_progress').select('*').eq('module_id', moduleId).maybeSingle(),
+    // Filtr po użytkowniku: admin widzi przez RLS postęp wszystkich (maybeSingle by się wywaliło).
+    supabase
+      .from('module_progress')
+      .select('*')
+      .eq('module_id', moduleId)
+      .eq('user_id', userId)
+      .maybeSingle(),
   ]);
 
   if (moduleRes.error) throw moduleRes.error;

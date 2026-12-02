@@ -38,7 +38,7 @@ export default function ModuleScreen() {
 
   const close = useCallback(() => {
     if (router.canGoBack()) router.back();
-    else router.replace('/modules');
+    else router.replace('/sciezka');
   }, [router]);
 
   const load = useCallback(async () => {

@@ -238,6 +238,66 @@ export const colors = {
   chatBadBorder: '#FF6060',
   chatBadText: '#C84E4E',
 
+  // ── Ścieżka i główne widoki (T7, CSS z Figmy autora 01.12.2026) ──
+  /** Tło planszy ścieżki i ekranów głównych. */
+  pathBoard: '#FBFAF7',
+  /** Linie kratki w tle planszy. */
+  pathGrid: 'rgba(38, 56, 80, 0.06)',
+  /** Tytuły ekranów, nazwa rozdziału. */
+  pathInk: '#263850',
+  /** Zakreślacz pod tytułem ekranu. */
+  pathMarker: '#CFE6FF',
+  /** Dolna krawędź górnego paska. */
+  pathHeaderBorder: '#E1E8EA',
+  /** Niebieski ścieżki: dostępny moduł, segmenty postępu, aktywna zakładka. */
+  pathBlue: '#2B8AA6',
+  /** Ramka i „spód” niebieskich elementów. */
+  pathBlueDark: '#226C81',
+  /** Tło przycisku „Rozdział n”. */
+  pathBlueSoft: '#E1EFF3',
+  /** Poświata pod dostępnym modułem (pierścień: rgba). */
+  pathHalo: '#DDE7E9',
+  pathHaloRing: 'rgba(213, 231, 236, 0.5)',
+  /** Pusty segment paska postępu rozdziału. */
+  pathTrack: '#DBE6E8',
+  /** Żółty: rozpoczęty moduł, badge „Kontynuuj”, wypełnienie segmentu. */
+  pathYellow: '#F8C82D',
+  pathYellowDark: '#AF9338',
+  /** Promienie pod rozpoczętym modułem. */
+  pathRays: 'rgba(246, 196, 83, 0.55)',
+  /** Tekst/ikona na żółtym. */
+  pathOnYellow: '#13383D',
+  /** Ukończony moduł: ramka i ikona; plakietka ✓. */
+  pathGreen: '#2D885F',
+  pathGreenBadge: '#3AAE7A',
+  /** Linie między modułami: ukończone / do dostępnego / do rozpoczętego / do zablokowanego. */
+  pathEdgeDone: '#4EB788',
+  pathEdgeBlue: 'rgba(40, 143, 158, 0.9)',
+  pathEdgeYellow: '#EDC958',
+  pathEdgeLocked: 'rgba(145, 149, 150, 0.9)',
+  /** Zablokowany moduł w bieżącym rozdziale (z plakietką kłódki). */
+  pathLocked: '#E9E9E6',
+  pathLockedBorder: '#D0D0CD',
+  pathLockedIcon: '#AFAFAF',
+  /** Moduł w zablokowanym rozdziale (bez plakietki). */
+  pathLockedDeep: '#DCDCDE',
+  pathLockedDeepEdge: '#A2A4A4',
+  pathLockedDeepIcon: '#8D9192',
+  /** Wewnętrzne cienie „wypukłości” modułu w zablokowanym rozdziale (jasny u góry, ciemny u dołu). */
+  pathLockedDeepLight: '#F5F5F5',
+  pathLockedDeepShade: '#BEBEBE',
+  /** Nagłówek zablokowanego rozdziału: „ROZDZIAŁ 3”, tytuł, linie. */
+  pathLockedLabel: '#5C6A70',
+  pathLockedTitle: '#4F5B61',
+  pathLockedLine: '#B9BFC2',
+  /** Dolny pasek zakładek: nieaktywna ikona i podpis; obrys paska. */
+  tabInactive: '#788493',
+  tabBarBorder: 'rgba(38, 56, 80, 0.1)',
+  /** Chip neutralny w popupie modułu („7 kroków”). */
+  pathChip: '#F0F3F4',
+  /** Przyciemnienie planszy pod popupem modułu i listą rozdziałów. */
+  pathBackdrop: 'rgba(19, 56, 61, 0.35)',
+
   // ── Stany przycisków stopki ──
   success: '#22C55E',
   danger: '#EF4444',
