@@ -14,6 +14,10 @@ import { ScreenBackground } from '../../../components/ui/ScreenBackground';
 import { blockLabel } from '../../../components/modules/blocks/labels';
 import { UnsupportedBlock } from '../../../components/modules/blocks/UnsupportedBlock';
 import { ConfirmDialog } from '../../../components/ui/ConfirmDialog';
+import { StageUpCelebration } from '../../../components/rozwoj/StageUpCelebration';
+import { claimGrowthCelebration } from '../../../api/rozwojApi';
+import { useRozwojStore } from '../../../store/rozwojStore';
+import type { GrowthCelebration } from '../../../types/rozwoj.types';
 import { colors } from '../../../theme';
 import { styles } from '../../../styles/screens/modulePlayer.styles';
 
@@ -98,7 +102,27 @@ function Player({ playback, onClose }: { playback: ModulePlayback; onClose: () =
   const userId = useAuthStore((s) => s.user?.id ?? null);
   const player = useModulePlayer(playback, userId);
   const [exitOpen, setExitOpen] = useState(false);
+  const [celebration, setCelebration] = useState<GrowthCelebration | null>(null);
   const isPlaying = player.phase === 'playing';
+
+  // Koniec modułu: czy wiśnia weszła na nowy etap (raz na etap, decyduje baza)?
+  // Przy powtórce nie pytamy. Półka (nowe strony, kropka na Rozwoju) – zawsze.
+  const finished = player.phase === 'finished';
+  const { isReplay } = player;
+  useEffect(() => {
+    if (!finished) return;
+    let cancelled = false;
+    const claim = isReplay ? Promise.resolve(null) : claimGrowthCelebration();
+    claim
+      .then((c) => {
+        if (!cancelled && c && c.to_stage > c.from_stage) setCelebration(c);
+      })
+      .catch((e) => console.warn('[Module] Nie udało się sprawdzić etapu wiśni', e))
+      .finally(() => useRozwojStore.getState().refreshShelf());
+    return () => {
+      cancelled = true;
+    };
+  }, [finished, isReplay]);
 
   // Android: systemowe „wstecz” w trakcie modułu pyta o wyjście –
   // chyba że blok je przejął (np. powrót z wyjaśnienia do wyniku).
@@ -136,6 +160,7 @@ function Player({ playback, onClose }: { playback: ModulePlayback; onClose: () =
                 <Text style={styles.primaryButtonText}>Wróć do modułów</Text>
               </View>
             </Pressable>
+            <StageUpCelebration celebration={celebration} onClose={() => setCelebration(null)} />
           </>
         )}
 

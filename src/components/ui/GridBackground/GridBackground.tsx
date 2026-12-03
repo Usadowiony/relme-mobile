@@ -8,10 +8,22 @@ import { styles, TARGET_CELL, LINE_WIDTH } from './GridBackground.styles';
  * razem z nią). Bok kratki = szerokość / całkowita liczba kratek, więc
  * skrajne linie zawsze trafiają dokładnie w krawędzie ekranu.
  */
-export function GridBackground({ width, height }: { width: number; height: number }) {
+export function GridBackground({
+  width,
+  height,
+  color = colors.pathGrid,
+  cell: targetCell = TARGET_CELL,
+}: {
+  width: number;
+  height: number;
+  /** Kolor linii (domyślnie kratka ścieżki). */
+  color?: string;
+  /** Docelowy bok kratki (pt). */
+  cell?: number;
+}) {
   const d = useMemo(() => {
     if (width <= 0 || height <= 0) return '';
-    const columns = Math.max(1, Math.round(width / TARGET_CELL));
+    const columns = Math.max(1, Math.round(width / targetCell));
     const cell = width / columns;
     const half = LINE_WIDTH / 2;
     const parts: string[] = [];
@@ -21,11 +33,11 @@ export function GridBackground({ width, height }: { width: number; height: numbe
     }
     for (let y = 0; y <= height; y += cell) parts.push(`M0 ${y}H${width}`);
     return parts.join('');
-  }, [width, height]);
+  }, [width, height, targetCell]);
 
   return (
     <Svg width={width} height={height} style={styles.layer} pointerEvents="none">
-      <Path d={d} stroke={colors.pathGrid} strokeWidth={LINE_WIDTH} />
+      <Path d={d} stroke={color} strokeWidth={LINE_WIDTH} />
     </Svg>
   );
 }

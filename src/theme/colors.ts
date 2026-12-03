@@ -298,6 +298,70 @@ export const colors = {
   /** Przyciemnienie planszy pod popupem modułu i listą rozdziałów. */
   pathBackdrop: 'rgba(19, 56, 61, 0.35)',
 
+  // ── Rozwój (T8.1, wg docs/rozwoj/tokens.reference.json) ──
+  /** Zakreślacz pod tytułem „Rozwój”. */
+  rozwojMarker: '#F4B383',
+  /** Scena półki: ściana, wnęka, światło z góry, cień rzeczy na ścianie. */
+  rozwojWall: '#F3E7D4',
+  rozwojNiche: '#E9D8BD',
+  rozwojNicheEdge: '#DECBAB',
+  rozwojLight: 'rgba(255, 250, 235, 0.32)',
+  rozwojLightFade: 'rgba(255, 250, 235, 0)',
+  rozwojShadow: '#000000',
+  /** Półka: gradient z góry na dół, krawędź, miękki cień (jedyny w scenie). */
+  rozwojShelfTop: '#D9C19A',
+  rozwojShelfBottom: '#C7AA7D',
+  rozwojShelfEdge: '#A98B5F',
+  /** Tło ekranu pod półką. */
+  rozwojGround: '#FBFAF7',
+  /** Zeszyt bez odkrytych stron. */
+  notebookEmpty: '#6F737A',
+  notebookEmptyEdge: '#575B62',
+  notebookEmptyLabel: '#D6D3CD',
+  /** Licznik stron na grzbiecie (zwykły / pusty zeszyt). */
+  notebookCount: 'rgba(255, 255, 255, 0.95)',
+  notebookCountEmpty: 'rgba(255, 255, 255, 0.6)',
+  /** Nagłówek zeszytu: okrągłe przyciski, podtytuł, cień kartki przy zmianie strony. */
+  notebookHeaderButton: 'rgba(255, 255, 255, 0.2)',
+  notebookHeaderSubtitle: 'rgba(255, 255, 255, 0.85)',
+  pageEdgeShadow: 'rgba(38, 56, 80, 0.16)',
+  /** Etykieta na grzbiecie i znaczek „nowa”. */
+  notebookLabel: '#FFFFFF',
+  notebookLabelText: '#263850',
+  notebookNew: '#E25543',
+  notebookNewText: '#FFFFFF',
+  /** Mój zeszyt (okładka). */
+  myNotebookCover: '#263850',
+  myNotebookSpine: '#18263A',
+  myNotebookBand: '#F6C453',
+  myNotebookPaper: '#F2EEE6',
+  /** Kartka zeszytu: papier, kratka, margines. */
+  paper: '#FFFDF8',
+  paperGrid: 'rgba(43, 138, 166, 0.10)',
+  paperMargin: 'rgba(226, 85, 67, 0.50)',
+  /** Zakreślacz tytułu strony. */
+  paperMarker: '#CFE6FF',
+  /** Tło przeglądu stron (Z3). */
+  overviewBackground: '#E9E1D5',
+  /** Zakryte strony w spisie treści. */
+  pageLockedBorder: '#D5D5D2',
+  pageLockedBar: '#E3E4E2',
+  pageLockedIcon: '#A9ADB0',
+  pageLockedSurface: 'rgba(245, 244, 241, 0.8)',
+  /** Karta etapu: obrys bieżącej miniatury, chip „kolejny etap za…”. */
+  stageCardBorder: '#2B6F80',
+  stageCardEdge: '#C9DEE3',
+  stageCurrent: '#3AAE7A',
+  stageCurrentSurface: '#EAF7F0',
+  stageChip: '#DCEBFA',
+  stageChipText: '#263850',
+  stageLabel: '#788493',
+  /** Okno nowego etapu: promienie za wiśnią, przycisk „Dalej”, obrys karty. */
+  stageRays: 'rgba(246, 196, 83, 0.38)',
+  celebrateButton: '#E25543',
+  celebrateButtonEdge: '#B04234',
+  celebrateBorder: '#226C81',
+
   // ── Stany przycisków stopki ──
   success: '#22C55E',
   danger: '#EF4444',

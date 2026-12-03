@@ -41,6 +41,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  /** Czerwona kropka „coś nowego” (Rozwój) – prawy górny róg ikony. */
+  dot: {
+    position: 'absolute',
+    top: 0,
+    left: '50%',
+    marginLeft: 9,
+    width: 11,
+    height: 11,
+    borderRadius: 6,
+    backgroundColor: colors.notebookNew,
+    borderWidth: 2,
+    borderColor: colors.white,
+    zIndex: 1,
+  },
   label: {
     fontFamily: fonts.onest.bold,
     fontSize: 12,

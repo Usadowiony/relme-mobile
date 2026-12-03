@@ -6,6 +6,7 @@ import Route from 'lucide-react-native/icons/route';
 import Sprout from 'lucide-react-native/icons/sprout';
 import UserRound from 'lucide-react-native/icons/user-round';
 import { colors } from '../../../theme';
+import { useRozwojStore } from '../../../store/rozwojStore';
 import { styles, ACTIVE_ICON, INACTIVE_ICON, ICON_STROKE } from './MainTabBar.styles';
 
 /** Zakładki aplikacji (nazwa trasy → podpis i ikona). Kolejność = kolejność tras w layoucie. */
@@ -22,6 +23,8 @@ const TABS = {
  */
 export function MainTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  // Kropka na Rozwoju: nieprzeczytana strona w którymś zeszycie.
+  const rozwojHasNew = useRozwojStore((s) => !!s.shelf?.has_new);
 
   return (
     <View style={[styles.root, { paddingBottom: Math.max(insets.bottom, 8) }]}>
@@ -30,6 +33,7 @@ export function MainTabBar({ state, emitter, navigateToTab }: BottomTabBarProps)
         if (!tab) return null;
         const focused = state.index === index;
         const { Icon } = tab;
+        const dot = route.name === 'rozwoj' && rozwojHasNew;
 
         const onPress = () => {
           const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
@@ -43,9 +47,10 @@ export function MainTabBar({ state, emitter, navigateToTab }: BottomTabBarProps)
             style={styles.item}
             accessibilityRole="tab"
             accessibilityState={{ selected: focused }}
-            accessibilityLabel={tab.label}
+            accessibilityLabel={dot ? `${tab.label}, coś nowego` : tab.label}
           >
             <View style={styles.itemInner}>
+              {dot && <View style={styles.dot} />}
               {focused ? (
                 <View style={styles.activeCircle}>
                   <Icon size={ACTIVE_ICON} color={colors.white} strokeWidth={ICON_STROKE} />

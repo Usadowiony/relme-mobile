@@ -1,0 +1,1 @@
+export { MyNotebookCover } from './MyNotebookCover';
