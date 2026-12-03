@@ -44,3 +44,6 @@ example
 
 # Lokalna konfiguracja MCP (zawiera project_ref Supabase)
 .mcp.json
+
+# Materiały projektowe (tylko lokalnie)
+/docs/
