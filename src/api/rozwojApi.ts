@@ -12,7 +12,12 @@ export async function fetchMyShelf(): Promise<Shelf> {
   const { data, error } = await supabase.rpc('get_my_shelf');
   if (error) throw error;
   const shelf = data as Shelf;
-  return { ...shelf, notebooks: Array.isArray(shelf.notebooks) ? shelf.notebooks : [] };
+  return {
+    ...shelf,
+    then_now_total: shelf.then_now_total ?? 0,
+    then_now_pending: shelf.then_now_pending ?? 0,
+    notebooks: Array.isArray(shelf.notebooks) ? shelf.notebooks : [],
+  };
 }
 
 /** Spis stron zeszytu (odkryte z treścią, zakryte tylko z numerem). */

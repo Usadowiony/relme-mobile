@@ -6,12 +6,32 @@ import { styles } from './NotebookHeader.styles';
 /**
  * Górny pasek ekranów zeszytu w kolorze okładki: ciemniejszy pas grzbietu
  * przy prawej krawędzi i ciemna krawędź u dołu. Treść podaje ekran.
+ * Mój zeszyt: grzbiet po lewej (`spine`) i gumka w innym kolorze (`band`).
  */
-export function NotebookHeader({ color, edge, children }: { color: string; edge: string; children: ReactNode }) {
+export function NotebookHeader({
+  color,
+  edge,
+  band = edge,
+  spine = false,
+  children,
+}: {
+  color: string;
+  edge: string;
+  band?: string;
+  spine?: boolean;
+  children: ReactNode;
+}) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.root, { backgroundColor: color, borderBottomColor: edge, paddingTop: insets.top + 10 }]}>
-      <View style={[styles.band, { backgroundColor: edge }]} />
+    <View
+      style={[
+        styles.root,
+        spine && styles.rootWithSpine,
+        { backgroundColor: color, borderBottomColor: edge, paddingTop: insets.top + 10 },
+      ]}
+    >
+      {spine && <View style={[styles.spine, { backgroundColor: edge }]} />}
+      <View style={[styles.band, { backgroundColor: band }]} />
       <View style={styles.content}>{children}</View>
     </View>
   );

@@ -2,6 +2,8 @@ import { useMemo, useRef, type ReactNode } from 'react';
 import type { ScrollViewInstance } from 'react-native';
 import { GestureDetector, ScrollView, usePanGesture } from 'react-native-gesture-handler';
 import Animated, { FadeIn, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
+import { useKeyboardReveal } from '../../../hooks/useKeyboardReveal';
+import { useKeyboardVisible } from '../../../hooks/useKeyboardVisible';
 import { ModuleScrollContext, type ModuleScroll } from './moduleScroll';
 import { styles, MAX_DRAG, FADE_IN_MS } from './ModuleSwipeArea.styles';
 
@@ -12,6 +14,8 @@ import { styles, MAX_DRAG, FADE_IN_MS } from './ModuleSwipeArea.styles';
 // Gest rusza dopiero po wyraźnym ruchu w poziomie (ACTIVE_OFFSET_X),
 // a ruch w pionie (FAIL_OFFSET_Y) od razu oddaje dotyk przewijaniu.
 // Treść lekko podąża za palcem; w zablokowaną stronę tylko „gumka”.
+// Przy wysuniętej klawiaturze gest jest wyłączony (przesuwanie kursora
+// w polu tekstowym nie może cofnąć widoku).
 // ─────────────────────────────────────────────────────────────
 
 /** Ruch w poziomie (pt), po którym gest się włącza. */
@@ -41,6 +45,8 @@ export function ModuleSwipeArea({
 }) {
   const offset = useSharedValue(0);
   const scrollRef = useRef<ScrollViewInstance>(null);
+  const typing = useKeyboardVisible();
+  const keyboardReveal = useKeyboardReveal(scrollRef);
 
   const scroll = useMemo<ModuleScroll>(
     () => ({
@@ -51,6 +57,7 @@ export function ModuleSwipeArea({
   );
 
   const pan = usePanGesture({
+    enabled: !typing,
     activeOffsetX: [-ACTIVE_OFFSET_X, ACTIVE_OFFSET_X],
     failOffsetY: [-FAIL_OFFSET_Y, FAIL_OFFSET_Y],
     runOnJS: true,
@@ -74,7 +81,14 @@ export function ModuleSwipeArea({
     <GestureDetector gesture={pan}>
       <Animated.View style={[styles.area, dragStyle]}>
         <Animated.View key={viewKey} entering={FadeIn.duration(FADE_IN_MS)} style={styles.area}>
-          <ScrollView ref={scrollRef} style={styles.area} contentContainerStyle={styles.content}>
+          <ScrollView
+            ref={scrollRef}
+            style={styles.area}
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled"
+            scrollEventThrottle={16}
+            {...keyboardReveal}
+          >
             <ModuleScrollContext.Provider value={scroll}>{children}</ModuleScrollContext.Provider>
           </ScrollView>
         </Animated.View>

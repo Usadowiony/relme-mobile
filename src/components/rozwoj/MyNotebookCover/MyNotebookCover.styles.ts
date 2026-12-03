@@ -17,6 +17,9 @@ export const styles = StyleSheet.create({
     marginRight: 9,
     marginBottom: 9,
   },
+  pressed: {
+    transform: [{ translateY: 2 }],
+  },
   /** Kartki wystające spod okładki (od najdalszej). */
   sheet: sheetShape,
   sheet3: { left: 15, top: 15, right: -9, bottom: -9 },
@@ -49,6 +52,13 @@ export const styles = StyleSheet.create({
     width: 10,
     backgroundColor: colors.myNotebookBand,
   },
+  chevron: {
+    position: 'absolute',
+    right: 11,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+  },
   label: {
     backgroundColor: colors.white,
     borderRadius: 12,
@@ -60,7 +70,9 @@ export const styles = StyleSheet.create({
   titleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    flexWrap: 'wrap',
+    columnGap: 8,
+    rowGap: 2,
   },
   title: {
     flexShrink: 1,
@@ -69,17 +81,17 @@ export const styles = StyleSheet.create({
     lineHeight: 23,
     color: colors.pathInk,
   },
-  soon: {
+  badge: {
     borderRadius: 7,
     paddingVertical: 1,
     paddingHorizontal: 7,
-    backgroundColor: colors.pathChip,
+    backgroundColor: colors.notebookNew,
   },
-  soonText: {
+  badgeText: {
     fontFamily: fonts.onest.extrabold,
     fontSize: 11,
     lineHeight: 15,
-    color: colors.tabInactive,
+    color: colors.notebookNewText,
   },
   subtitle: {
     fontFamily: fonts.outfit.regular,

@@ -362,6 +362,26 @@ export const colors = {
   celebrateButtonEdge: '#B04234',
   celebrateBorder: '#226C81',
 
+  // ── Pytanie otwarte i „wtedy i teraz” (T8.2, wg docs/rozwoj M1, M5, M6) ──
+  /** Koral: etykieta pytania, ramka „co się zmieniło”, kropki „do uzupełnienia”. */
+  openCoral: '#E25543',
+  /** Ramki i spody pól: odpowiedź (niebieska), zmiana (koralowa). */
+  openFieldEdge: 'rgba(43, 138, 166, 0.25)',
+  openChangeEdge: 'rgba(226, 85, 67, 0.2)',
+  /** Ramka informacyjna z kłódką i karta „teraz” w Moim zeszycie. */
+  openInfoSurface: '#EEF6F8',
+  /** Plakietka „Odblokowane” i karta „do uzupełnienia”. */
+  thenNowGold: '#F6C453',
+  thenNowGoldSurface: '#FFF4D6',
+  thenNowGoldBorder: '#C09941',
+  thenNowGoldText: '#8A6516',
+  /** Karta gotowego porównania w Moim zeszycie. */
+  thenNowDoneBorder: '#E3D3AC',
+  /** Karta „wtedy” (wyblakła). */
+  thenSurface: '#F1EDE4',
+  thenBorder: 'rgba(38, 56, 80, 0.2)',
+  thenText: 'rgba(38, 56, 80, 0.75)',
+
   // ── Stany przycisków stopki ──
   success: '#22C55E',
   danger: '#EF4444',

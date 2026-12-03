@@ -29,6 +29,7 @@ export function useModulePlayer(playback: ModulePlayback, userId: string | null)
   const [blockStates, setBlockStates] = useState<Record<string, unknown>>({});
   const [footers, setFooters] = useState<Record<string, BlockFooterSetting>>({});
   const [backHandlers, setBackHandlers] = useState<Record<string, (() => void) | null>>({});
+  const [unsavedIds, setUnsavedIds] = useState<Record<string, boolean>>({});
   const furthestRef = useRef(startIndex);
 
   const save = useCallback(
@@ -110,6 +111,8 @@ export function useModulePlayer(playback: ModulePlayback, userId: string | null)
         setFooters((prev) => ({ ...prev, [viewId]: footer })),
       setBackHandler: (handler: (() => void) | null) =>
         setBackHandlers((prev) => ({ ...prev, [viewId]: handler })),
+      setUnsaved: (unsaved: boolean) =>
+        setUnsavedIds((prev) => (!!prev[viewId] === unsaved ? prev : { ...prev, [viewId]: unsaved })),
     }),
     [viewId],
   );
@@ -133,6 +136,8 @@ export function useModulePlayer(playback: ModulePlayback, userId: string | null)
     blockState: blockStates[viewId],
     footer: footers[viewId] ?? null,
     blockApi,
+    /** Czy któryś widok ma wpisany, ale niezapisany tekst. */
+    hasUnsaved: Object.values(unsavedIds).some(Boolean),
     goNext,
     /** Cofnięcie z uwzględnieniem bloku (swipe w prawo). */
     back,

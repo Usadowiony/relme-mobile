@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
-import { View, Text, Pressable, ActivityIndicator, BackHandler } from 'react-native';
+import { View, Text, Pressable, ActivityIndicator, BackHandler, KeyboardAvoidingView } from 'react-native';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { fetchModulePlayback, type ModulePlayback } from '../../../api/modulesApi';
+import { useKeyboardVisible } from '../../../hooks/useKeyboardVisible';
 import { useModulePlayer } from '../../../hooks/useModulePlayer';
 import { useAuthStore } from '../../../store/authStore';
 import { ModulePlayerHeader } from '../../../components/modules/ModulePlayerHeader';
@@ -104,6 +105,7 @@ function Player({ playback, onClose }: { playback: ModulePlayback; onClose: () =
   const [exitOpen, setExitOpen] = useState(false);
   const [celebration, setCelebration] = useState<GrowthCelebration | null>(null);
   const isPlaying = player.phase === 'playing';
+  const typing = useKeyboardVisible();
 
   // Koniec modułu: czy wiśnia weszła na nowy etap (raz na etap, decyduje baza)?
   // Przy powtórce nie pytamy. Półka (nowe strony, kropka na Rozwoju) – zawsze.
@@ -196,8 +198,9 @@ function Player({ playback, onClose }: { playback: ModulePlayback; onClose: () =
     },
   };
 
+  // Ekran zwęża się nad klawiaturą, żeby stopka i pole tekstowe były widoczne.
   return (
-    <View style={[styles.root, { paddingTop: insets.top }]}>
+    <KeyboardAvoidingView behavior="padding" style={[styles.root, { paddingTop: insets.top }]}>
       <ScreenBackground variant={definition?.background ?? 'white'} />
 
       <ModulePlayerHeader
@@ -226,6 +229,8 @@ function Player({ playback, onClose }: { playback: ModulePlayback; onClose: () =
             goNext={player.goNext}
             setFooter={player.blockApi.setFooter}
             setBackHandler={player.blockApi.setBackHandler}
+            isReplay={player.isReplay}
+            setUnsaved={player.blockApi.setUnsaved}
           />
         ) : (
           <UnsupportedBlock
@@ -241,7 +246,7 @@ function Player({ playback, onClose }: { playback: ModulePlayback; onClose: () =
         footerContent
       ) : footer ? (
         <ModulePlayerFooter
-          bottomInset={insets.bottom}
+          bottomInset={typing ? 0 : insets.bottom}
           primary={footer.primary}
           secondary={footer.secondary}
         />
@@ -256,13 +261,15 @@ function Player({ playback, onClose }: { playback: ModulePlayback; onClose: () =
         message={
           player.isReplay
             ? 'To powtórka, więc nic nie jest zapisywane.'
-            : 'Twój postęp jest zapisany – wrócisz dokładnie do tego miejsca.'
+            : player.hasUnsaved
+              ? 'To, co właśnie piszesz, nie jest jeszcze zapisane i zniknie. Reszta Twojego postępu zostaje.'
+              : 'Twój postęp jest zapisany – wrócisz dokładnie do tego miejsca.'
         }
         cancelLabel="Zostań"
         confirmLabel="Wyjdź"
         onCancel={() => setExitOpen(false)}
         onConfirm={confirmExit}
       />
-    </View>
+    </KeyboardAvoidingView>
   );
 }

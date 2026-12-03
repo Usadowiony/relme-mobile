@@ -47,7 +47,11 @@ export type Shelf = {
   modules_total: number;
   /** Ile modułów do następnego etapu; null na ostatnim albo bez ścieżki. */
   next_stage_in: number | null;
+  /** Kropka na zakładce: nowa strona albo porównanie do uzupełnienia. */
   has_new: boolean;
+  /** Porównania „wtedy i teraz” (T8.2): wszystkie i te do uzupełnienia. */
+  then_now_total: number;
+  then_now_pending: number;
   notebooks: ShelfNotebook[];
 };
 

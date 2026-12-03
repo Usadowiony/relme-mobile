@@ -14,6 +14,7 @@ export const BLOCK_LABELS: Record<BlockType, string> = {
   'exercise-pattern-detector': 'Detektor wzorców',
   'exercise-quiz': 'Quiz',
   'knowledge-view': 'Dawka wiedzy',
+  'exercise-open-question': 'Pytanie dla Ciebie',
 };
 
 /** Typ spoza kontraktu (np. nowszy blok z panelu) dostaje ogólny opis. */

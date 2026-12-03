@@ -71,6 +71,10 @@ export type BlockProps<T extends BlockType = BlockType, S = unknown> = {
    * wyjaśnienia z powrotem do wyniku. null = zwykłe cofnięcie do poprzedniego widoku.
    */
   setBackHandler: (handler: (() => void) | null) => void;
+  /** Moduł był już ukończony – powtórka nic nie zapisuje. */
+  isReplay: boolean;
+  /** Wpisany, jeszcze niezapisany tekst: okno wyjścia z modułu o nim uprzedzi. */
+  setUnsaved: (unsaved: boolean) => void;
 };
 
 export type BlockComponent<T extends BlockType = BlockType> = ComponentType<BlockProps<T, any>>;

@@ -6,6 +6,7 @@ import { CommunityPollBlock } from './CommunityPoll';
 import { IMessageBlock } from './IMessage';
 import { KnowledgeViewBlock } from './KnowledgeView';
 import { MessengerBlock } from './Messenger';
+import { OpenQuestionBlock } from './OpenQuestion';
 import { PatternDetectorBlock } from './PatternDetector';
 import { QuizBlock } from './Quiz';
 import { ThoughtRecordBlock } from './ThoughtRecord';
@@ -54,6 +55,11 @@ export const BLOCK_REGISTRY: { [T in BlockType]?: BlockDefinition<T> } = {
   // Mockup „Dawka wiedzy”: białe tło (domyślne), stopka = zwykłe „Dalej”.
   'knowledge-view': {
     Component: KnowledgeViewBlock,
+  },
+  // T8.2, wg docs/rozwoj M6: jasne tło, bez karty.
+  'exercise-open-question': {
+    Component: OpenQuestionBlock,
+    background: 'neutral',
   },
 };
 

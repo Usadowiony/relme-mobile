@@ -12,6 +12,17 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     zIndex: 2,
   },
+  rootWithSpine: {
+    paddingLeft: 24,
+  },
+  /** Grzbiet po lewej (Mój zeszyt). */
+  spine: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    width: 12,
+  },
   /** Pas grzbietu zeszytu przy prawej krawędzi. */
   band: {
     position: 'absolute',
