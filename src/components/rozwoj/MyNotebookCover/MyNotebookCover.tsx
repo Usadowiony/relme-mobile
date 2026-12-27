@@ -2,24 +2,28 @@ import { Pressable, Text, View } from 'react-native';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import NotebookPen from 'lucide-react-native/icons/notebook-pen';
 import { colors } from '../../../theme';
+import { diaryCounts } from '../../../utils/diary';
 import { styles } from './MyNotebookCover.styles';
 
 /**
  * Okładka „Mój zeszyt” (granat, grzbiet, miodowa gumka, białe okienko,
- * kartki pod spodem). Otwiera ekran z porównaniami „wtedy i teraz”;
- * notatki i wycinki dojdą w etapie 3 Rozwoju.
+ * kartki pod spodem). Otwiera notatki, wycinki i porównania „wtedy i teraz”.
  */
 export function MyNotebookCover({
+  notes,
+  clippings,
   total,
   pending,
   onPress,
 }: {
+  notes: number;
+  clippings: number;
   /** Porównania „wtedy i teraz”: wszystkie / do uzupełnienia. */
   total: number;
   pending: number;
   onPress: () => void;
 }) {
-  const subtitle = total > 0 ? `${total} × wtedy i teraz` : 'Tu trafią Twoje porównania „wtedy i teraz”.';
+  const subtitle = diaryCounts(notes, clippings, total) ?? 'Notatki, wycinki i Twoje odpowiedzi.';
   const badge = pending > 0 ? `${pending} do uzupełnienia` : null;
 
   return (

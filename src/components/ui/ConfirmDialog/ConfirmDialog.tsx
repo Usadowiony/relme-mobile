@@ -2,7 +2,9 @@ import { Modal, View, Text, Pressable } from 'react-native';
 import { styles } from './ConfirmDialog.styles';
 
 /**
- * Popup z treścią i dwoma przyciskami (anuluj / potwierdź).
+ * Popup z treścią i dwoma przyciskami (anuluj / potwierdź), opcjonalnie
+ * z trzecim, tekstowym pod spodem (`dismissLabel`). `onDismiss` = „wstecz”
+ * Androida i trzeci przycisk; bez niego działają jak anuluj.
  * Wygląd przycisków na wewnętrznym View (NativeWind 4 gubi `style` jako funkcję).
  */
 export function ConfirmDialog({
@@ -13,6 +15,8 @@ export function ConfirmDialog({
   confirmLabel,
   onCancel,
   onConfirm,
+  dismissLabel,
+  onDismiss = onCancel,
 }: {
   visible: boolean;
   title: string;
@@ -21,9 +25,11 @@ export function ConfirmDialog({
   confirmLabel: string;
   onCancel: () => void;
   onConfirm: () => void;
+  dismissLabel?: string;
+  onDismiss?: () => void;
 }) {
   return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={onDismiss}>
       <View style={styles.backdrop}>
         <View style={styles.card}>
           <Text style={styles.title}>{title}</Text>
@@ -41,6 +47,12 @@ export function ConfirmDialog({
               </View>
             </Pressable>
           </View>
+
+          {dismissLabel ? (
+            <Pressable onPress={onDismiss} hitSlop={8} accessibilityRole="button">
+              <Text style={styles.dismissText}>{dismissLabel}</Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
     </Modal>

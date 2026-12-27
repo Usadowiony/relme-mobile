@@ -1,23 +1,42 @@
+import { useState } from 'react';
 import { Text, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import Lock from 'lucide-react-native/icons/lock';
 import { colors } from '../../../theme';
+import { SENTENCES_MAX } from '../../../types/diary.types';
 import type { NotebookPage } from '../../../types/rozwoj.types';
-import { RichText } from '../../ui/RichText';
 import { PaperBackground } from '../PaperBackground';
+import { SentenceText } from '../SentenceText';
 import { styles } from './PageSheet.styles';
 
 /**
  * Jedna kartka w czytniku: papier w kratkę z marginesem, „STRONA n”,
  * tytuł z zakreślaczem, „z modułu …” i treść. Długa strona przewija się
- * w pionie. Zakryta strona pokazuje tylko kłódkę.
+ * w pionie. Zaznaczenie zdań (przytrzymaj, przesuń) woła `onPickFragment`.
+ * Zakryta strona pokazuje tylko kłódkę.
  */
-export function PageSheet({ page, edge }: { page: NotebookPage; edge: string }) {
+export function PageSheet({
+  page,
+  edge,
+  saved,
+  picked,
+  onPickFragment,
+}: {
+  page: NotebookPage;
+  edge: string;
+  /** Fragmenty tej strony, które są już wycinkami. */
+  saved: ReadonlySet<string>;
+  /** Fragment, dla którego otwarty jest arkusz. */
+  picked: string | null;
+  onPickFragment: (fragment: string) => void;
+}) {
+  const [selecting, setSelecting] = useState(false);
+
   return (
     <View style={styles.sheet}>
       <PaperBackground margin />
       {page.unlocked ? (
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView contentContainerStyle={styles.content} scrollEnabled={!selecting}>
           <Text style={[styles.pageLabel, { color: edge }]}>Strona {page.no}</Text>
           <Text style={styles.title}>
             <Text style={styles.titleMarker}>{page.title}</Text>
@@ -29,7 +48,19 @@ export function PageSheet({ page, edge }: { page: NotebookPage; edge: string }) 
               </Text>
             </View>
           ) : null}
-          <RichText text={page.body} style={styles.body} strongStyle={styles.bodyStrong} paragraphGap={14} />
+          <SentenceText
+            text={page.body}
+            style={styles.body}
+            strongStyle={styles.bodyStrong}
+            paragraphGap={14}
+            saved={saved}
+            picked={picked}
+            onPick={onPickFragment}
+            onSelecting={setSelecting}
+          />
+          <Text style={styles.hint}>
+            Przytrzymaj zdanie, żeby zapisać je w Moim zeszycie. Przesuń palec dalej, a zaznaczysz do {SENTENCES_MAX} zdań.
+          </Text>
         </ScrollView>
       ) : (
         <View style={styles.locked}>

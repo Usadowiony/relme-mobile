@@ -52,6 +52,9 @@ export type Shelf = {
   /** Porównania „wtedy i teraz” (T8.2): wszystkie i te do uzupełnienia. */
   then_now_total: number;
   then_now_pending: number;
+  /** Mój zeszyt (T8.3): liczba notatek i wycinków. */
+  notes_total: number;
+  clippings_total: number;
   notebooks: ShelfNotebook[];
 };
 

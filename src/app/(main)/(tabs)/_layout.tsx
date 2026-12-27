@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Tabs } from 'expo-router/js-tabs';
 import { MainTabBar } from '../../../components/navigation/MainTabBar';
+import { useDiaryStore } from '../../../store/diaryStore';
 import { useRozwojStore } from '../../../store/rozwojStore';
 
 // ─────────────────────────────────────────────────────────────
@@ -15,7 +16,10 @@ export default function MainTabsLayout() {
   useEffect(() => {
     const { refreshShelf, reset } = useRozwojStore.getState();
     refreshShelf();
-    return reset;
+    return () => {
+      reset();
+      useDiaryStore.getState().reset();
+    };
   }, []);
 
   return (

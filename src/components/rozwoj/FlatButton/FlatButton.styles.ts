@@ -3,7 +3,10 @@ import { colors, fonts } from '../../../theme';
 
 export const styles = StyleSheet.create({
   button: {
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
     borderWidth: 2,
   },
   sm: {
@@ -31,6 +34,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.white,
     boxShadow: `0px 3px 0px 0px ${colors.pathTrack}`,
   },
+  teal: {
+    borderColor: colors.pathBlueDark,
+    backgroundColor: colors.pathBlue,
+    boxShadow: `0px 4px 0px 0px ${colors.pathBlueDark}`,
+  },
+  tealOutline: {
+    borderColor: colors.pathBlue,
+    backgroundColor: colors.white,
+    boxShadow: `0px 3px 0px 0px ${colors.pathBlue}`,
+  },
   pressed: {
     transform: [{ translateY: 3 }],
     boxShadow: 'none',
@@ -41,6 +54,8 @@ export const styles = StyleSheet.create({
     boxShadow: 'none',
   },
   text: {
+    flexShrink: 1,
+    textAlign: 'center',
     fontFamily: fonts.outfit.extrabold,
   },
   smText: {
@@ -59,6 +74,12 @@ export const styles = StyleSheet.create({
   },
   whiteText: {
     color: colors.pathInk,
+  },
+  tealText: {
+    color: colors.white,
+  },
+  tealOutlineText: {
+    color: colors.pathBlue,
   },
   disabledText: {
     color: colors.disabledText,

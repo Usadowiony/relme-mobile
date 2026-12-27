@@ -1,17 +1,21 @@
 import { useRouter } from 'expo-router';
 import { supabase } from '../api/supabase';
 import { useAuthStore } from '../store/authStore';
+import { clearNoteDraft } from '../utils/noteDraft';
 
 /**
  * Hook wylogowania.
  *
- * Czyści sesję Supabase, resetuje Zustand i nawiguje na index.
+ * Czyści sesję Supabase, resetuje Zustand, usuwa z telefonu niezapisaną
+ * notatkę i nawiguje na index.
  */
 export function useLogout() {
   const router = useRouter();
   const setAuthData = useAuthStore((s) => s.setAuthData);
 
   const logout = async () => {
+    const userId = useAuthStore.getState().user?.id;
+    if (userId) await clearNoteDraft(userId);
     try {
       await supabase.auth.signOut();
     } catch (error) {

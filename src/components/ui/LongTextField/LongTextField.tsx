@@ -22,6 +22,7 @@ export function LongTextField({
   tone = 'teal',
   readOnly = false,
   disabled = false,
+  compact = false,
   accessibilityLabel,
 }: {
   value: string;
@@ -34,6 +35,8 @@ export function LongTextField({
   readOnly?: boolean;
   /** Trwa zapis: widać pole, ale nie da się pisać. */
   disabled?: boolean;
+  /** Niskie pole (np. podpis wycinka). */
+  compact?: boolean;
   accessibilityLabel: string;
 }) {
   const [focused, setFocused] = useState(false);
@@ -58,7 +61,7 @@ export function LongTextField({
           selectionColor={colors.pathBlue}
           textAlignVertical="top"
           accessibilityLabel={accessibilityLabel}
-          style={[styles.text, styles.input]}
+          style={[styles.text, styles.input, compact && styles.compact]}
         />
       )}
       {!readOnly && left <= COUNTER_FROM ? (

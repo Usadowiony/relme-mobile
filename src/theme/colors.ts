@@ -382,6 +382,20 @@ export const colors = {
   thenBorder: 'rgba(38, 56, 80, 0.2)',
   thenText: 'rgba(38, 56, 80, 0.75)',
 
+  // ── Mój zeszyt: wycinki i notatki (T8.3, wg docs/rozwoj M1–M3, W1) ──
+  /** Przytrzymane zdanie; zapisane zdanie ma paperMarker. */
+  sentencePicked: 'rgba(43, 138, 166, 0.28)',
+  /** Ramka i spód białych kart (wycinek, notatka). */
+  diaryCardBorder: '#E6E8E8',
+  /** Podpowiedzi w polach notatki. */
+  notePlaceholder: '#A3ACB7',
+  /** Pasek narzędzi nad klawiaturą. */
+  diaryToolbar: '#F2F2F4',
+  /** Komunikat u dołu ekranu. */
+  toast: '#263850',
+  toastText: '#FFFFFF',
+  toastAction: '#F6C453',
+
   // ── Stany przycisków stopki ──
   success: '#22C55E',
   danger: '#EF4444',

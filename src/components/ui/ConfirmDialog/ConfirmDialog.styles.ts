@@ -58,4 +58,11 @@ export const styles = StyleSheet.create({
     color: colors.white,
     textAlign: 'center',
   },
+  dismissText: {
+    paddingVertical: 6,
+    fontFamily: fonts.manrope.semibold,
+    fontSize: 15,
+    color: colors.lightDark,
+    textAlign: 'center',
+  },
 });

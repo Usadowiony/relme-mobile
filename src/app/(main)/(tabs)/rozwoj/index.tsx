@@ -12,7 +12,7 @@ import { styles } from '../../../../styles/screens/rozwoj.styles';
 
 // ─────────────────────────────────────────────────────────────
 // Rozwój (T8.1): wiśnia na stosie zeszytów, karta etapu i okładka
-// „Mój zeszyt” (porównania „wtedy i teraz”, T8.2). Półka odświeżana przy każdym wejściu.
+// „Mój zeszyt” (T8.2–T8.3). Półka odświeżana przy każdym wejściu.
 // Okno nowego etapu NIE jest tutaj – pokazuje je ekran końca modułu.
 // ─────────────────────────────────────────────────────────────
 
@@ -73,6 +73,8 @@ export default function RozwojScreen() {
       <View style={styles.body}>
         <StageCard stage={shelf.stage} nextStageIn={shelf.next_stage_in} />
         <MyNotebookCover
+          notes={shelf.notes_total}
+          clippings={shelf.clippings_total}
           total={shelf.then_now_total}
           pending={shelf.then_now_pending}
           onPress={() => router.push('/rozwoj/moj-zeszyt' as Href)}

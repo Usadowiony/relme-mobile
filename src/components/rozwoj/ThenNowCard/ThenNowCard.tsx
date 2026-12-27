@@ -5,8 +5,11 @@ import type { ThenNow } from '../../../types/openQuestions.types';
 import { FlatButton } from '../FlatButton';
 import { styles, ARROW_SIZE, ARROW_STROKE } from './ThenNowCard.styles';
 
-/** Porównanie na liście w Moim zeszycie: do uzupełnienia (złota) albo gotowe. */
-export function ThenNowCard({ item, onOpen }: { item: ThenNow; onOpen: () => void }) {
+/**
+ * Porównanie w Moim zeszycie: do uzupełnienia (złota karta) albo gotowe.
+ * Bez `onOpen` gotowa karta jest tylko do odczytu (np. w edycji notatki).
+ */
+export function ThenNowCard({ item, onOpen }: { item: ThenNow; onOpen?: () => void }) {
   if (item.change_text === null) {
     return (
       <View style={[styles.card, styles.pending]}>
@@ -17,14 +20,19 @@ export function ThenNowCard({ item, onOpen }: { item: ThenNow; onOpen: () => voi
         <Text style={styles.question}>{item.question}</Text>
         <Text style={styles.pendingText}>Napisz, co się zmieniło.</Text>
         <View style={styles.action}>
-          <FlatButton label="Porównaj" tone="gold" size="sm" onPress={onOpen} />
+          {onOpen ? <FlatButton label="Porównaj" tone="gold" size="sm" onPress={onOpen} /> : null}
         </View>
       </View>
     );
   }
 
   return (
-    <Pressable onPress={onOpen} accessibilityRole="button" accessibilityLabel={`Wtedy i teraz: ${item.question}`}>
+    <Pressable
+      onPress={onOpen}
+      disabled={!onOpen}
+      accessibilityRole={onOpen ? 'button' : undefined}
+      accessibilityLabel={onOpen ? `Wtedy i teraz: ${item.question}` : undefined}
+    >
       {({ pressed }) => (
         <View style={[styles.card, styles.done, pressed && styles.pressed]}>
           <Text style={styles.question}>{item.question}</Text>

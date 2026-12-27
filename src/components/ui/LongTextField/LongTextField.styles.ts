@@ -51,6 +51,10 @@ export const styles = StyleSheet.create({
     maxHeight: 210,
     padding: 0,
   },
+  compact: {
+    minHeight: 48,
+    maxHeight: 120,
+  },
   counter: {
     alignSelf: 'flex-end',
     fontFamily: fonts.outfit.regular,

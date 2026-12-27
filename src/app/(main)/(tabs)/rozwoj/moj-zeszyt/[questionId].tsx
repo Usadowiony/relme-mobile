@@ -3,6 +3,7 @@ import { ActivityIndicator, Keyboard, KeyboardAvoidingView, ScrollView, Text, Vi
 import { useLocalSearchParams, usePreventRemove, useRouter } from 'expo-router';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import { useKeyboardReveal } from '../../../../../hooks/useKeyboardReveal';
+import { useAuthStore } from '../../../../../store/authStore';
 import { useRozwojStore } from '../../../../../store/rozwojStore';
 import { FlatButton } from '../../../../../components/rozwoj/FlatButton';
 import { HeaderCircleButton, HeaderTitle, NotebookHeader } from '../../../../../components/rozwoj/NotebookHeader';
@@ -24,6 +25,7 @@ import { styles } from '../../../../../styles/screens/myNotebook.styles';
 export default function ThenNowScreen() {
   const { questionId } = useLocalSearchParams<{ questionId: string }>();
   const router = useRouter();
+  const loggedIn = useAuthStore((s) => s.session !== null);
   const items = useRozwojStore((s) => s.thenNow);
   const loadThenNow = useRozwojStore((s) => s.loadThenNow);
   const saveChange = useRozwojStore((s) => s.saveChange);
@@ -53,7 +55,8 @@ export default function ThenNowScreen() {
 
   const pending = item?.change_text === null;
   const writing = pending || editing;
-  const dirty = writing && draft.trim() !== '' && draft.trim() !== savedText;
+  // Wylogowania (z innej zakładki) nie blokujemy.
+  const dirty = loggedIn && writing && draft.trim() !== '' && draft.trim() !== savedText;
 
   usePreventRemove(dirty, ({ repeat }) => {
     Keyboard.dismiss();

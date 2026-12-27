@@ -16,6 +16,8 @@ export async function fetchMyShelf(): Promise<Shelf> {
     ...shelf,
     then_now_total: shelf.then_now_total ?? 0,
     then_now_pending: shelf.then_now_pending ?? 0,
+    notes_total: shelf.notes_total ?? 0,
+    clippings_total: shelf.clippings_total ?? 0,
     notebooks: Array.isArray(shelf.notebooks) ? shelf.notebooks : [],
   };
 }

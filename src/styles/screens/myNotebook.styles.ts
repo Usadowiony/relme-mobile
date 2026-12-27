@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { colors, fonts } from '../../theme';
 
-// Wspólne dla ekranów Mojego zeszytu: lista i jedno porównanie.
+// Wspólne dla ekranów Mojego zeszytu: główna lista i jedno porównanie.
 
 export const styles = StyleSheet.create({
   root: {
@@ -26,24 +26,26 @@ export const styles = StyleSheet.create({
     textTransform: 'uppercase',
     color: colors.stageLabel,
   },
-  list: {
-    gap: 14,
+  section: {
     marginBottom: 24,
   },
-  empty: {
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 36,
-    paddingHorizontal: 12,
+  newNote: {
+    marginBottom: 16,
   },
-  emptyTitle: {
-    textAlign: 'center',
-    fontFamily: fonts.outfit.extrabold,
-    fontSize: 21,
-    lineHeight: 26,
+  /** Wycinki z podpisem / bez podpisu. */
+  group: {
+    marginBottom: 14,
+  },
+  groupLabel: {
+    marginLeft: 2,
+    marginBottom: 8,
+    fontFamily: fonts.outfit.bold,
+    fontSize: 14,
+    lineHeight: 18,
     color: colors.pathInk,
   },
   emptyText: {
+    marginBottom: 24,
     textAlign: 'center',
     fontFamily: fonts.outfit.regular,
     fontSize: 15,

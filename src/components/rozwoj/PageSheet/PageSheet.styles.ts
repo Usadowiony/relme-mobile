@@ -58,6 +58,13 @@ export const styles = StyleSheet.create({
   bodyStrong: {
     fontFamily: fonts.jakarta.bold,
   },
+  hint: {
+    marginTop: 26,
+    fontFamily: fonts.outfit.regular,
+    fontSize: 13,
+    lineHeight: 18,
+    color: colors.tabInactive,
+  },
   locked: {
     flex: 1,
     alignItems: 'center',
